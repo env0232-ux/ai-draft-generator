@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>AI 발표 대본·과제 초안 생성기</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 85%;
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+        textarea {
+            width: 100%;
+            height: 220px;
+            padding: 15px;
+            font-size: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        select, button {
+            padding: 12px;
+            font-size: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #2f66ff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+        button:hover {
+            background: #1f4ed8;
+        }
+        .result {
+            white-space: pre-wrap;
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border: 1px solid #dde2ff;
+            line-height: 1.7;
+        }
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI 발표 대본·과제 초안 생성기</h1>
+        <p>
+            수업 자료나 발표 자료 내용을 입력하면 선택한 형식에 맞게
+            짧은 요약, 발표 대본, 보고서 초안을 생성해주는 웹사이트입니다.
+        </p>
+
+        <form method="POST">
+            <textarea name="content" placeholder="여기에 수업 자료, 발표 내용, 과제 자료를 붙여넣으세요." required>{{ input_text }}</textarea>
+            <br>
+            <select name="mode">
+                <option value="summary" {% if mode == "summary" %}selected{% endif %}>짧은 요약</option>
+                <option value="script" {% if mode == "script" %}selected{% endif %}>발표 대본</option>
+                <option value="report" {% if mode == "report" %}selected{% endif %}>보고서 초안</option>
+            </select>
+            <button type="submit">생성하기</button>
+        </form>
+
+        {% if result %}
+        <div class="result">{{ result }}</div>
+        {% endif %}
+
+        <div class="footer">
+            S/W 프로그래밍 기말 구현과제 | Vibe Coding Project
+        </div>
+    </div>
+</body>
+</html>
